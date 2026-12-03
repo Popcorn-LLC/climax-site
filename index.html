@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Climax</title>
+<meta name="description" content="Climax: rank movies head-to-head and see how your taste compares with friends.">
+<meta property="og:title" content="Climax: rank what you watch">
+<meta property="og:description" content="Rank movies head-to-head and see how your taste compares with friends.">
+<meta property="og:image" content="/img/welcome.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23f0465f%22/%3E%3C/svg%3E">
+<style>
+/* VOICE occasion: a product launch page, cinematic but calm
+   IDEA a movie theatre at night: dark house, one red marquee light, the screens are the show
+   PICTURE the real Climax screens from the Figma file, in phone frames, large
+   COLOUR near-black house #0b0b0c, white ink, Climax red #f0465f, deep crimson #b3123a band
+   TYPE the app's own SF Pro (system stack) with Inter as the web fallback
+   LAYOUT laptop: headline left, two phones right; phone: headline, phones, buttons stacked */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f5f5f7;--dim:#a1a1aa;--line:#26262b;--panel:#151518;--red:#f0465f;--crimson:#b3123a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--dim);max-width:34em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+nav .wrap{display:flex;align-items:center;gap:28px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--dim)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#ff5a72}
+.btn.white{background:#fff;color:#000}
+.btn.white:hover{background:#e8e8ea}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+.btn svg{width:20px;height:20px}
+/* phones */
+.phone{position:relative;border-radius:46px;padding:9px;background:linear-gradient(160deg,#3a3a40,#121214 40%,#2a2a2f);box-shadow:0 0 0 1px #000,0 30px 60px -20px rgba(0,0,0,.8);aspect-ratio:420/892}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:38px;background:#000}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -40% 30%;height:90%;background:radial-gradient(closest-side,rgba(240,70,95,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero-copy{display:grid;gap:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{font-size:14px;color:var(--dim)}
+.stage{position:relative;height:min(640px,62vw);min-height:460px}
+.stage .phone{position:absolute;width:min(290px,44%)}
+.stage .p1{left:8%;top:0;z-index:2}
+.stage .p2{right:4%;top:12%;transform:rotate(6deg);opacity:.95}
+.chip{position:absolute;z-index:3;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px -8px rgba(240,70,95,.7)}
+.chip.c1{left:0;bottom:22%}
+.chip.c2{right:0;top:4%;background:#fff;color:#000}
+/* marquee strip */
+.strip{border-block:1px solid var(--line);padding-block:22px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px 32px}
+.strip b{display:block;font-size:17px}
+.strip span{color:var(--dim);font-size:15px}
+/* how it works */
+.head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px);max-width:720px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.step{display:grid;gap:18px;align-content:start}
+.step .phone{width:min(100%,300px);justify-self:center}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.step h3{display:flex;align-items:center;gap:12px}
+.step p{color:var(--dim)}
+/* live comparison card, rebuilt from the app's rank sheet */
+.versus{background:#1c1c1f;border:1px solid var(--line);border-radius:28px;padding:18px 14px 16px;display:grid;gap:14px;width:min(100%,320px);justify-self:center}
+.vs-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-inline:4px}
+.vs-top b{font-size:17px}
+.vs-top span{font-size:14px;color:var(--dim);white-space:nowrap}
+.vs-cards{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.vs-card{all:unset;cursor:pointer;display:grid;gap:4px;justify-items:center;text-align:center;background:#2a2a2e;border-radius:18px;padding:8px 8px 12px;border:2px solid transparent;transition:border-color .2s,transform .2s,opacity .2s}
+.vs-card:hover{transform:translateY(-2px)}
+.vs-card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.vs-card img{width:100%;aspect-ratio:142/227;object-fit:cover;border-radius:12px;margin-bottom:6px}
+.vs-card b{font-size:15px}
+.vs-card span{font-size:13px;color:var(--dim)}
+.vs-card.won{border-color:var(--red)}
+.vs-card.lost{opacity:.45}
+.or{position:absolute;left:50%;top:42%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;border:3px solid #1c1c1f;pointer-events:none;z-index:3}
+.vs-msg{font-size:15px;color:var(--dim);text-align:center;min-height:1.5em}
+/* feature rows */
+.row .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.row.flip .copy{order:2}
+.copy{display:grid;gap:22px}
+.pair{display:flex;gap:clamp(14px,2vw,24px);justify-content:center}
+.pair .phone{width:min(48%,290px)}
+.pair .phone:nth-child(2){margin-top:56px}
+.single .phone{width:min(76%,320px);margin:0 auto}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--dim)}
+ul.ticks li::before{content:"";width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--red)}
+ul.ticks b{color:var(--ink);font-weight:600}
+.crimson{background:var(--crimson)}
+.crimson .lede,.crimson ul.ticks li{color:#ffd9e0}
+.crimson ul.ticks li::before{background:#fff}
+/* stat tiles echo the app's stats screen */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.tile.hot{background:var(--red);border-color:var(--red)}
+.tile b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile span{font-size:14px;color:var(--dim)}
+.tile.hot span{color:#fff}
+/* closing */
+.final{text-align:left;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:-30% 40% auto -10%;height:120%;background:radial-gradient(closest-side,rgba(240,70,95,.22),transparent);pointer-events:none}
+.final .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.final .phone{width:min(70%,280px);justify-self:center;transform:rotate(-4deg)}
+footer{border-top:1px solid var(--line);padding-block:36px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .logo{color:var(--ink);font-size:19px}
+footer .right{margin-left:auto;display:flex;flex-wrap:wrap;gap:24px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:900px){
+  .links{display:none}
+  nav .btn{margin-left:auto}
+  .hero .wrap,.row .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}
+  .row.flip .copy{order:0}
+  .stage{height:auto;min-height:0;display:flex;justify-content:center;gap:4%;padding-block:8px 24px}
+  .stage .phone{position:relative;left:auto;right:auto;top:auto;width:min(46%,260px)}
+  .stage .p2{transform:rotate(4deg);margin-top:40px}
+  .chip.c1{left:0;bottom:6%}
+  .chip.c2{right:0;top:0}
+  .steps{grid-template-columns:minmax(0,1fr);gap:56px}
+  .step{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}
+  .step .phone{grid-row:span 2}
+  .final{text-align:left}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .step{grid-template-columns:minmax(0,1fr)}
+  .step .phone{width:min(78%,280px);grid-row:auto}
+  .chip{font-size:13px;padding:6px 11px}
+  .cta .btn{flex:1 1 100%}
+  footer .right{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .stage .p2{animation:float 7s ease-in-out infinite}
+  @keyframes float{50%{translate:0 -10px}}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Climax</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#friends">Friends</a>
+      <a href="#groups">Movie night</a>
+      <a href="#taste">Your taste</a>
+    </div>
+    <a class="btn red sm" href="#download">Get Climax</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Rank what you watch.</h1>
+      <p class="lede">Rank movies head-to-head and see how your taste compares with friends. No more guessing between a 7 and an 8. Just pick the one you liked more.</p>
+      <div class="cta">
+        <a class="btn white" href="#download"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 15.5h4v-1h-4v1Z"/></svg>Coming soon to iPhone</a>
+        <a class="btn red" href="#how">See how it works</a>
+      </div>
+      <p class="note">Free on iPhone. Made by Parce Studios.</p>
+    </div>
+    <div class="stage" aria-label="Climax app screens">
+      <div class="phone p1"><img src="img/welcome.jpg" alt="Climax welcome screen: Rank what you watch, over a wall of movie posters"></div>
+      <div class="phone p2"><img src="img/mymovies.jpg" alt="My Movies: your top 10, led by Interstellar at 9.7"></div>
+      <span class="chip c1">Interstellar, your #1 at 9.7</span>
+      <span class="chip c2">Your top 10</span>
+    </div>
+  </div>
+</header>
+
+<section class="strip" aria-label="Highlights">
+  <div class="wrap">
+    <div><b>Head-to-head ranking</b><span>Two posters, one tap. Your scores build themselves.</span></div>
+    <div><b>Taste match</b><span>See who ranks like you, as a percentage.</span></div>
+    <div><b>Group movie night</b><span>Propose, vote and settle what to watch.</span></div>
+    <div><b>Where to watch</b><span>Every movie shows the service it streams on.</span></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three taps to a score you trust.</h2>
+      <p class="lede">Star ratings drift. Comparisons don't. Climax asks the question you can actually answer, then does the math.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="phone"><img src="img/discover.jpg" alt="Discover: suggested groups and what friends just ranked" loading="lazy"></div>
+        <h3><span class="num">1</span>Watch something</h3>
+        <p>Find picks for you, see what your friends just ranked, and tap Rank once you've seen it.</p>
+      </div>
+      <div class="step">
+        <div class="versus" id="versus" aria-label="Try it: pick the movie you liked more">
+          <div class="vs-top"><b>Which did you like more?</b><span id="vs-count">1 of 3</span></div>
+          <div class="vs-cards">
+            <button class="vs-card" type="button" data-pick="0"><img src="img/poster-darkknight.jpg" alt=""><b>The Dark Knight</b><span>2008, #2 at 9.5</span></button>
+            <span class="or" aria-hidden="true">OR</span>
+            <button class="vs-card" type="button" data-pick="1"><img src="img/poster-dune.jpg" alt=""><b>Dune</b><span>2021, #4 at 9.0</span></button>
+          </div>
+          <p class="vs-msg" id="vs-msg" aria-live="polite">Tap the one you liked more.</p>
+        </div>
+        <h3><span class="num">2</span>Pick the better one</h3>
+        <p>Climax puts it up against movies you've already ranked. Three quick matchups and it knows where it fits.</p>
+      </div>
+      <div class="step">
+        <div class="phone"><img src="img/detail.jpg" alt="Interstellar scored 9.7, number one in movies you liked" loading="lazy"></div>
+        <h3><span class="num">3</span>Get your score</h3>
+        <p>A score out of 10 that's honest to your taste, placed right in your list, next to what your friends gave it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band row crimson" id="friends">
+  <div class="wrap">
+    <div class="copy">
+      <h2>See it through your friends.</h2>
+      <p class="lede">Follow the people whose taste you trust. Climax shows how closely you agree, what they rank highest and what they just watched, so you know what's worth your night.</p>
+      <ul class="ticks">
+        <li><span><b>Friend activity.</b> "Nora ranked Moonlight 9.8, her new #1."</span></li>
+        <li><span><b>Taste twin.</b> Find the friend who ranks like you 94% of the time.</span></li>
+        <li><span><b>Find friends fast.</b> Climax checks your contacts and never texts them.</span></li>
+      </ul>
+    </div>
+    <div class="pair">
+      <div class="phone"><img src="img/nora.jpg" alt="Nora Vale's profile: your taste twin at a 94% match, with her favorite movies" loading="lazy"></div>
+      <div class="phone"><img src="img/profile.jpg" alt="Your profile with stats, favorites and your closest taste match" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band row flip" id="groups">
+  <div class="wrap">
+    <div class="single"><div class="phone"><img src="img/group.jpg" alt="The Roommates group voting on this week's movie: The Batman, Jaws or Us" loading="lazy"></div></div>
+    <div class="copy">
+      <h2>Movie night, settled.</h2>
+      <p class="lede">Start a group for your roommates, your film club or the crew you watch with every Friday. Everyone proposes a pick, everyone votes, and the week's movie is decided before anyone opens a streaming app.</p>
+      <ul class="ticks">
+        <li><span><b>Weekly votes</b> with a clear deadline.</span></li>
+        <li><span><b>Group scores</b> for every movie you've watched together.</span></li>
+        <li><span><b>Public groups</b> to join, from horror heads to film clubs.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band row" id="taste">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Your taste, in numbers.</h2>
+      <p class="lede">Your top 10, your favorite genres, how many hours you've watched and how far your opinions stray from the crowd. Share your list when someone asks for a recommendation.</p>
+      <div class="tiles" aria-label="Example stats">
+        <div class="tile hot"><b>13</b><span>movies ranked</span></div>
+        <div class="tile"><b>31h</b><span>hours watched</span></div>
+        <div class="tile"><b>72</b><span>hot take score</span></div>
+        <div class="tile"><b>7.2</b><span>your average score</span></div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="phone"><img src="img/mymovies.jpg" alt="My Movies: your top 10, led by Interstellar at 9.7" loading="lazy"></div>
+      <div class="phone"><img src="img/stats.jpg" alt="Your stats: movies ranked, hours watched and top genres" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final" id="download">
+  <div class="wrap">
+    <div class="copy">
+      <h2>Your next favorite movie is one tap away.</h2>
+      <p class="lede">Climax is coming to iPhone. Sign in with Apple or your phone number, pick a few genres you love, and start ranking.</p>
+      <div class="cta">
+        <a class="btn white" href="#download"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 15.5h4v-1h-4v1Z"/></svg>Coming soon to iPhone</a>
+      </div>
+    </div>
+    <div class="phone"><img src="img/detail.jpg" alt="Interstellar in Climax, your number one at 9.7" loading="lazy"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Climax</a>
+    <span>© 2026 Parce Studios</span>
+    <div class="right">
+      <a href="#how">How it works</a>
+      <a href="#friends">Friends</a>
+      <a href="#groups">Movie night</a>
+      <a href="https://parcestudios.com">parcestudios.com</a>
+    </div>
+  </div>
+</footer>
+<script>
+{
+  const box=document.getElementById('versus');
+  const msg=document.getElementById('vs-msg');
+  const count=document.getElementById('vs-count');
+  const names=['The Dark Knight','Dune'];
+  box.addEventListener('click',e=>{
+    const card=e.target.closest('.vs-card');
+    if(!card)return;
+    const i=+card.dataset.pick;
+    box.querySelectorAll('.vs-card').forEach((c,j)=>{c.classList.toggle('won',j===i);c.classList.toggle('lost',j!==i)});
+    msg.textContent='You picked '+names[i]+'. Two more and your score is set.';
+    count.textContent='2 of 3';
+  });
+}
+</script>
+</body>
+</html>
