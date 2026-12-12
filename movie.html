@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A movie on Climax</title>
+<meta name="description" content="Someone shared a movie with you on Climax: rank movies head-to-head and see how your taste compares with friends.">
+<meta property="og:title" content="A movie on Climax">
+<meta property="og:description" content="Rank movies head-to-head and see how your taste compares with friends.">
+<meta property="og:image" content="/img/welcome.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+/* A shared movie link, for people without the app (people with it never see this page:
+   iOS opens /m/* in Climax). Same house as the main page: near-black, white ink, Climax red. */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f5f5f7;--dim:#a1a1aa;--red:#f0465f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+body::before{content:"";position:fixed;inset:auto -30% -40% -30%;height:70%;background:radial-gradient(closest-side,rgba(240,70,95,.22),transparent);pointer-events:none}
+main{position:relative;width:min(440px,100%);display:grid;gap:28px;text-align:center}
+.logo{justify-self:center;font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;font-size:clamp(34px,9vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:8px 0 0}
+p{margin:0;color:var(--dim)}
+.actions{display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#ff5a72}
+.btn.quiet{color:var(--ink);background:#1c1c20}
+.btn.quiet:hover{background:#26262b}
+.note{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/"><i></i>Climax</a>
+  <div>
+    <div class="kicker">Shared with you</div>
+    <h1 id="title">A movie on Climax</h1>
+  </div>
+  <p>Rank it head-to-head against the movies you've seen, and see how your taste compares with friends.</p>
+  <div class="actions">
+    <a class="btn red" id="open" href="climax://">Open in Climax</a>
+    <a class="btn quiet" href="/">Coming soon to iPhone</a>
+  </div>
+  <p class="note">Already have Climax? Open this link on your iPhone and it goes straight to the movie.</p>
+</main>
+<script>
+  // /m/5824-iron-man: the number is the movie, the words are its title.
+  const part = decodeURIComponent(location.pathname.split("/").filter(Boolean)[1] || "");
+  const match = part.match(/^(\d+)(?:-(.+))?$/);
+  if (match) {
+    document.getElementById("open").href = "climax://m/" + part;
+    if (match[2]) {
+      const title = match[2].split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+      document.getElementById("title").textContent = title;
+      document.title = title + " on Climax";
+    }
+  }
+</script>
+</body>
+</html>
