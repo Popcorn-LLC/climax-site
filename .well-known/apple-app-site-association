@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["L29GWHGL6S.com.parcestudios.plot"],
+        "components": [
+          { "/": "/m/*", "comment": "A movie: /m/5824-iron-man" }
+        ]
+      }
+    ]
+  }
+}
